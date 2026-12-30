@@ -1,44 +1,50 @@
 # AlphaFold MCP
 
-Servidor MCP en Python para consultar los datos archivados de AlphaFold Protein Structure Database. Las herramientas se generan a partir de `src/alphafold_mcp/openapi_alphafold.json`. El servidor utiliza el transporte stdio y la API pública `https://alphafold.ebi.ac.uk/api`.
+Conecta tu asistente de IA con la base de datos de AlphaFold para consultar estructuras de proteínas y sus datos asociados desde el chat.
 
-## Instalación
+## ¿Qué puedes hacer?
 
-Con uv y Python 3.11 o posterior, registra el servidor en tu cliente compatible mediante
+- Buscar predicciones de una proteína con su identificador UniProt.
+- Consultar información sobre complejos y anotaciones.
+- Consultar datos de quinasas y sitios de fosforilación.
 
-```bash
-uvx add-mcp axolotlbiotech/AlphaFold-mcp
-```
+Necesitas un cliente compatible con MCP, como Codex, Claude o Cursor, y conexión a Internet.
 
-Selecciona el cliente cuando se solicite. Para ejecutar el servidor directamente desde PyPI, una vez publicado
+## Instalar
 
-```bash
-uvx alphafold-mcp
-```
+1. Instala [uv](https://docs.astral.sh/uv/getting-started/installation/) si aún no lo tienes.
+2. Abre una terminal y ejecuta
 
-También puedes configurar un cliente MCP manualmente con el comando `uvx` y los argumentos `["alphafold-mcp"]`. Desde GitHub, el equivalente es `uvx --from git+https://github.com/axolotlbiotech/AlphaFold-mcp.git AlphaFold-mcp`.
+   ```bash
+   uvx add-mcp axolotlbiotech/AlphaFold-mcp
+   ```
 
-## Herramientas
+3. Selecciona tu cliente cuando el instalador te lo pida.
+4. Reinicia el cliente o recarga sus servidores MCP si es necesario.
 
-Las diez operaciones del documento incluyen consultas de predicciones, complejos, resúmenes, anotaciones y datos de quinasas y fosforilación. Los parámetros se validan con los esquemas generados. Se requiere conexión a Internet para consultar la API.
+## Probar en el chat
 
-## Desarrollo
+Escribe, por ejemplo
 
-```bash
-uv sync
-uv run pytest -q
-uv run python scripts/generate.py
-uv build
-```
+> Consulta en AlphaFold la estructura de la proteína con identificador UniProt P69905 y dime dónde puedo ver el modelo.
 
-Tras modificar el OpenAPI, actualiza las herramientas generadas y ejecuta las pruebas.
+También puedes pedir un resumen de las anotaciones de una proteína. Si no sabes su identificador, búscalo primero en [UniProt](https://www.uniprot.org/).
 
-## Publicación
+## Configuración manual
 
-El flujo de GitHub Actions ejecuta las pruebas en cada cambio a main y en las solicitudes de incorporación. Una release publicada con etiqueta `v0.1.0` debe coincidir con la versión de `pyproject.toml`. También se puede iniciar el flujo manualmente para publicar la versión actual.
+Si tu cliente permite añadir servidores MCP manualmente, usa estos datos.
 
-Configura en PyPI un editor de confianza para el repositorio `axolotlbiotech/AlphaFold-mcp`, el flujo `workflow.yml` y el entorno `pypi`. El flujo usa publicación de confianza de PyPI.
+- **Comando** `uvx`
+- **Argumentos** `--from`, `git+https://github.com/axolotlbiotech/AlphaFold-mcp.git`, `AlphaFold-mcp`
 
-## Datos y atribución
+Si el paquete ya está disponible en PyPI, también puedes usar `uvx` con el único argumento `alphafold-mcp`.
 
-Según el OpenAPI suministrado, los datos de AlphaFold están bajo CC BY 4.0, salvo los datos de AlphaFold Kinome, sujetos a CC BY-NC 4.0. Consulta las condiciones aplicables antes de utilizar los datos. AlphaFold DB es un recurso de EMBL-EBI y Google DeepMind.
+## Si algo no funciona
+
+- Si la terminal no reconoce `uvx`, instala uv y abre una terminal nueva.
+- Si el servidor no aparece, recarga tu cliente y comprueba que MCP esté habilitado.
+- Si no hay resultados, revisa el identificador UniProt y tu conexión a Internet.
+
+## Créditos y uso de datos
+
+Los datos proceden de [AlphaFold DB](https://alphafold.ebi.ac.uk/), de EMBL-EBI y Google DeepMind. Los datos generales se ofrecen bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Los datos de AlphaFold Kinome están sujetos a [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), que restringe su uso comercial.
