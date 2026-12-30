@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
+from mcp import Client
+
 from alphafold_mcp.server import mcp, request_api
 from alphafold_mcp import tools
 
@@ -17,6 +19,11 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
         registered = await mcp.list_tools()
         self.assertEqual(len(registered), sum(len(p) for p in spec["paths"].values()))
         self.assertIn("get_prediction", {tool.name for tool in registered})
+
+    async def test_sdk_client_lists_tools(self):
+        async with Client(mcp) as client:
+            result = await client.list_tools()
+            self.assertIn("get_prediction", {tool.name for tool in result.tools})
 
     async def test_tool_passes_path_and_query(self):
         with patch.object(tools, "request_api", new_callable=AsyncMock) as request:
@@ -35,7 +42,7 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
         client = AsyncMock()
         client.__aenter__.return_value = client
         client.request.return_value = response
-        with patch("alphafold_mcp.server.httpx.AsyncClient", return_value=client):
+        with patch("alphafold_mcp.server.httpx2.AsyncClient", return_value=client):
             result = await request_api("POST", "/example/{id}",
                 path_params={"id": "a/b"}, query={"count": False, "unused": None},
                 body=["P12345"])
